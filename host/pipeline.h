@@ -1,5 +1,5 @@
 // pipeline.h — Pipeline 调度器
-//
+
 // 持有有序的 Pass 列表，每帧按顺序执行。这是「改管线结构」的落点：
 // 增删 Pass / 调换顺序，只改 addPass 的调用列表，框架逻辑不动。
 // 同时持有 ResourceManager，所有 Pass 共享同一套命名资源。
