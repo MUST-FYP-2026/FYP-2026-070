@@ -2,7 +2,7 @@
 
 // invert.comp — 反色 compute shader（M3a 假 shader，验证 compute 管线）
 // 作用：output = 1 - input，画面变负片，肉眼可确认 shader 是否真跑通。
-// 这是给队友的「对接合同」模板：binding/格式/access 约定都在这里。
+
 
 layout(local_size_x = 16, local_size_y = 16, local_size_z = 1) in;
 
