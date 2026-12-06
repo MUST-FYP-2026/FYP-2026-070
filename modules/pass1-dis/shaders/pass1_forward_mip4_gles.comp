@@ -1,0 +1,154 @@
+#version 310 es
+precision highp float;
+precision highp int;
+precision highp sampler2D;
+
+layout(local_size_x=8, local_size_y=8) in;
+layout(binding=0) uniform sampler2D previousMip;
+layout(binding=1) uniform sampler2D currentMip;
+layout(std140, binding=0) uniform Pass1Params {
+    ivec4 dimensions;  // width, height, has G, unused
+    vec4 transformX;  // x coefficients of the forward MIP4 position transform
+    vec4 transformY;
+};
+
+struct Texel {
+    vec2 flow;
+    float confidence;
+    uint flags;  // bits 0..1: unknown, G-compatible, original-position-compatible; bit 2: match accepted
+};
+layout(std430, binding=0) writeonly buffer Motion { Texel motion[]; };
+
+const vec3 LUMA = vec3(.2126, .7152, .0722);
+const float PHOTO_LIMIT = .035;
+const float GAP_LIMIT = .0005;
+const float AMAD_ALPHA = .1;
+const float AMAD_PHOTO_SCALE = .025;
+const float AMAD_GAP_SCALE = .05;
+const int RADIUS = 2;
+
+struct Row {
+    vec4 left;
+    vec3 right;
+};
+
+float targetLuma(int x, int y) {
+    return dot(texelFetch(currentMip, ivec2(x,y), 0).rgb, LUMA);
+}
+
+Row targetRow(int left, int y) {
+    // The edge candidates are clipped separately. Replication fills unused taps.
+    int hi = dimensions.x-1;
+    return Row(vec4(targetLuma(clamp(left,  0,hi),y), targetLuma(clamp(left+1,0,hi),y),
+                    targetLuma(clamp(left+2,0,hi),y), targetLuma(clamp(left+3,0,hi),y)),
+               vec3(targetLuma(clamp(left+4,0,hi),y), targetLuma(clamp(left+5,0,hi),y),
+                    targetLuma(clamp(left+6,0,hi),y)));
+}
+
+vec3 taps(Row row, int x) {
+    switch (x) {
+        case 0: return row.left.xyz;
+        case 1: return row.left.yzw;
+        case 2: return vec3(row.left.zw,row.right.x);
+        case 3: return vec3(row.left.w,row.right.xy);
+        default: return row.right;
+    }
+}
+
+vec3 sourceRow(ivec2 p) {
+    return vec3(dot(texelFetch(previousMip,p+ivec2(-1,0),0).rgb,LUMA),
+                dot(texelFetch(previousMip,p,0).rgb,LUMA),
+                dot(texelFetch(previousMip,p+ivec2(1,0),0).rgb,LUMA));
+}
+
+void search(ivec2 p, ivec2 center, bool skipOriginal, vec3 top, vec3 middle, vec3 bottom,
+            inout ivec2 flow, inout float best, inout float second, inout float amad) {
+    ivec2 origin = p+center;
+    ivec2 first = max(origin-RADIUS,ivec2(1));
+    ivec2 last = min(origin+RADIUS,dimensions.xy-2);
+    if (any(greaterThan(first,last))) return;
+
+    int left = origin.x-RADIUS-1;
+    Row a = targetRow(left,first.y-1);
+    Row b = targetRow(left,first.y);
+    for (int y=first.y; y<=last.y; ++y) {
+        Row c = targetRow(left,y+1);
+        int firstX = first.x, lastX = last.x;
+        if (skipOriginal && abs(y-p.y)<=RADIUS) {
+            // Equal-width windows overlap on only one side unless their x centers agree.
+            if (center.x>0) firstX=max(firstX,p.x+RADIUS+1);
+            else if (center.x<0) lastX=min(lastX,p.x-RADIUS-1);
+            else lastX=firstX-1;
+        }
+        for (int x=firstX; x<=lastX; ++x) {
+            int column = x-left-1;
+            vec3 error = abs(top-taps(a,column))+abs(middle-taps(b,column))+abs(bottom-taps(c,column));
+            float photo = dot(error,vec3(1.0/9.0));
+            if (photo<amad)
+                amad += AMAD_ALPHA*(photo-amad);
+            if (photo<best) {
+                second=best;
+                best=photo;
+                flow=ivec2(x,y)-p;
+            } else {
+                second=min(second,photo);
+            }
+        }
+        a=b;
+        b=c;
+    }
+}
+
+void main() {
+    ivec2 p = ivec2(gl_GlobalInvocationID.xy);
+    if (any(greaterThanEqual(p,dimensions.xy))) return;
+    int i = p.y*dimensions.x+p.x;
+    if (any(equal(p,ivec2(0))) || any(equal(p,dimensions.xy-1))) {
+        motion[i]=Texel(vec2(0),0.0,0u);
+        return;
+    }
+
+    vec3 top=sourceRow(p+ivec2(0,-1)), middle=sourceRow(p), bottom=sourceRow(p+ivec2(0,1));
+    float mean=dot(top+middle+bottom,vec3(1.0/9.0));
+    vec3 a=top-mean, b=middle-mean, c=bottom-mean;
+    if (dot(a,a)+dot(b,b)+dot(c,c) <= 9.0*.005*.005) {
+        motion[i]=Texel(vec2(0),0.0,0u);
+        return;
+    }
+
+    vec2 predicted=vec2(0);
+    if (dimensions.z!=0) {
+        vec3 q=vec3(vec2(p),1.0);
+        predicted=vec2(dot(q,transformX.xyz),dot(q,transformY.xyz))-vec2(p);
+    }
+    ivec2 center=ivec2(roundEven(predicted));
+    ivec2 flow=ivec2(0);
+    float best=2.0, second=2.0;
+    // Accumulate AMAD across the original window and the deduplicated global window.
+    float amad=1.0;
+    search(p,ivec2(0),false,top,middle,bottom,flow,best,second,amad);
+    bool separate=any(notEqual(center,ivec2(0)));
+    if (separate)
+        search(p,center,true,top,middle,bottom,flow,best,second,amad);
+
+    float gap=second-best;
+    bool matched=best<PHOTO_LIMIT && gap>GAP_LIMIT;
+    uint mode=0u;
+    if (matched) {
+        ivec2 distance=abs(flow);
+        ivec2 globalDistance=abs(flow-center);
+        bool nearOriginal=all(lessThanEqual(distance,ivec2(RADIUS)));
+        bool nearGlobal=separate && all(lessThanEqual(globalDistance,ivec2(RADIUS)));
+        if (nearOriginal && nearGlobal) {
+            vec2 delta=vec2(flow)-predicted;
+            float globalResidual=dot(delta,delta), originalResidual=dot(vec2(flow),vec2(flow));
+            if (globalResidual<originalResidual) mode=1u;
+            if (originalResidual<globalResidual) mode=2u;
+        } else {
+            mode=nearGlobal ? 1u : 2u;
+        }
+    }
+    float amadGap=max(amad-best,0.0);
+    float confidence=AMAD_PHOTO_SCALE*amadGap/((best+AMAD_PHOTO_SCALE)*(amad+AMAD_GAP_SCALE));
+    motion[i]=Texel(vec2(flow),confidence,mode|(uint(matched)<<2));
+}

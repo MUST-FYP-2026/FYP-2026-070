@@ -1,0 +1,201 @@
+#version 310 es
+
+#ifndef DIS_STAGE
+#define DIS_STAGE 0
+#endif
+
+precision highp float;
+precision highp int;
+precision highp sampler2D;
+
+layout(local_size_x=8, local_size_y=8) in;
+layout(binding=0) uniform sampler2D previousMip;
+layout(binding=1) uniform sampler2D currentMip;
+layout(std140, binding=0) uniform Pass1Params {
+    ivec4 dimensions;
+    vec4 transformX;
+    vec4 transformY;
+};
+layout(location=0) uniform int level;  // 1: half of MIP4; 0: MIP4
+layout(location=1) uniform int useSeed;
+
+struct Texel {
+    vec2 flow;
+    float confidence;
+    uint flags;
+};
+layout(std430, binding=0) readonly buffer Baseline { Texel baseline[]; };
+layout(std430, binding=1) buffer PatchFlow { vec4 patches[]; };
+layout(std430, binding=2) buffer CandidateFlow { vec4 candidates[]; };
+layout(std430, binding=3) writeonly buffer SceneMotion { Texel scene[]; };
+
+const vec3 LUMA = vec3(.2126,.7152,.0722);
+const float PHOTO_LIMIT = .035;
+const int ITERATIONS = 12;
+const ivec2 AXES[4] = ivec2[4](ivec2(-1,0),ivec2(1,0),ivec2(0,-1),ivec2(0,1));
+
+ivec2 shape(int l) { return dimensions.xy/(1<<l); }
+ivec2 patchGrid(int l) { return (shape(l)-8+3)/4+1; }
+ivec2 patchOrigin(ivec2 p, int l) { return min(p*4,shape(l)-8); }
+int patchIndex(ivec2 p, int l) {
+    ivec2 coarse = patchGrid(1);
+    return (l==0 ? coarse.x*coarse.y : 0)+p.y*patchGrid(l).x+p.x;
+}
+int indexOf(ivec2 p) { return p.y*dimensions.x+p.x; }
+vec2 prediction(vec2 p) {
+    vec3 position = vec3(p,1);
+    return vec2(dot(transformX.xyz,position),dot(transformY.xyz,position))-p;
+}
+float lumaAt(sampler2D image, vec2 p, int l) {
+    vec2 uv = (p+.5)*float(1<<l)/vec2(dimensions.xy);
+    return dot(textureLod(image,uv,0.0).rgb,LUMA);
+}
+
+#if DIS_STAGE == 0
+bool fits(vec2 start) {
+    return all(greaterThanEqual(start,vec2(0))) &&
+           all(lessThanEqual(start,vec2(shape(level)-8)));
+}
+
+vec3 evaluate(vec2 start, float source[64], vec2 gradients[64], vec2 gradientSum) {
+    float sum = 0.0, squares = 0.0;
+    vec2 rhs = vec2(0);
+    for (int i=0; i<64; ++i) {
+        float residual = lumaAt(currentMip,start+vec2(i%8,i/8),level)-source[i];
+        sum += residual;
+        squares += residual*residual;
+        rhs += gradients[i]*residual;
+    }
+    return vec3(max(0.0,squares-sum*sum/64.0),rhs-gradientSum*(sum/64.0));
+}
+
+void main() {
+    ivec2 p = ivec2(gl_GlobalInvocationID.xy);
+    ivec2 count = patchGrid(level);
+    if (any(greaterThanEqual(p,count))) return;
+    int i = patchIndex(p,level);
+    vec2 origin = vec2(patchOrigin(p,level));
+    float source[64];
+    vec2 gradients[64], gradientSum = vec2(0);
+    vec3 hessian = vec3(0);
+    vec2 hi = vec2(shape(level)-1);
+    for (int j=0; j<64; ++j) {
+        vec2 q = origin+vec2(j%8,j/8);
+        source[j] = lumaAt(previousMip,q,level);
+        vec2 x = vec2(1,0), y = vec2(0,1);
+        vec2 g = .5*vec2(lumaAt(previousMip,min(q+x,hi),level)-lumaAt(previousMip,max(q-x,vec2(0)),level),
+                         lumaAt(previousMip,min(q+y,hi),level)-lumaAt(previousMip,max(q-y,vec2(0)),level));
+        gradients[j] = g;
+        gradientSum += g;
+        hessian += vec3(g.x*g.x,g.x*g.y,g.y*g.y);
+    }
+    hessian -= vec3(gradientSum.x*gradientSum.x,gradientSum.x*gradientSum.y,
+                    gradientSum.y*gradientSum.y)/64.0;
+    float determinant = hessian.x*hessian.z-hessian.y*hessian.y;
+    if (determinant<=1e-6) {
+        patches[i] = vec4(0);
+        return;
+    }
+
+    vec2 flow = vec2(0);
+    vec3 best = evaluate(origin,source,gradients,gradientSum);
+    if (useSeed!=0 && dimensions.z!=0) {
+        float scale = float(1<<level);
+        vec2 seed = prediction((origin+4.0)*scale-.5)/scale;
+        if (fits(origin+seed)) {
+            vec3 score = evaluate(origin+seed,source,gradients,gradientSum);
+            if (score.x<best.x) {
+                best=score;
+                flow=seed;
+            }
+        }
+    }
+    if (level==0) {
+        ivec2 coarse = clamp(ivec2(round((origin+4.0)*.125-1.0)),ivec2(0),patchGrid(1)-1);
+        vec4 inherited = patches[patchIndex(coarse,1)];
+        vec2 seed = 2.0*inherited.xy;
+        if (inherited.w>0.0 && fits(origin+seed) && any(notEqual(seed,flow))) {
+            vec3 score = evaluate(origin+seed,source,gradients,gradientSum);
+            if (score.x<best.x) {
+                best=score;
+                flow=seed;
+            }
+        }
+    }
+    mat2 inverseHessian = mat2(hessian.z,-hessian.y,-hessian.y,hessian.x)/determinant;
+    for (int step=0; step<ITERATIONS; ++step) {
+        vec2 delta = inverseHessian*best.yz;
+        if (dot(delta,delta)<.0001) break;
+        vec2 next = flow-delta;
+        if (!fits(origin+next)) break;
+        vec3 score = evaluate(origin+next,source,gradients,gradientSum);
+        if (score.x>=best.x) break;
+        best=score;
+        flow=next;
+    }
+    patches[i] = vec4(flow,0,1);
+}
+#elif DIS_STAGE == 1
+void main() {
+    ivec2 p = ivec2(gl_GlobalInvocationID.xy);
+    if (any(greaterThanEqual(p,dimensions.xy))) return;
+    int i = indexOf(p);
+    candidates[i]=vec4(0);
+    if ((baseline[i].flags & 28u)!=0u || any(lessThan(p,ivec2(1))) ||
+        any(greaterThanEqual(p,dimensions.xy-1))) return;
+    ivec2 count = patchGrid(0);
+    ivec2 center = min(p/4,count-1);
+    vec2 total = vec2(0);
+    float weights = 0.0;
+    float source = lumaAt(previousMip,vec2(p),0);
+    for (int dy=-1; dy<=1; ++dy) for (int dx=-1; dx<=1; ++dx) {
+        ivec2 cell = center+ivec2(dx,dy);
+        if (any(lessThan(cell,ivec2(0))) || any(greaterThanEqual(cell,count))) continue;
+        ivec2 pad = p-patchOrigin(cell,0);
+        if (any(lessThan(pad,ivec2(0))) || any(greaterThanEqual(pad,ivec2(8)))) continue;
+        vec4 estimate = patches[patchIndex(cell,0)];
+        if (estimate.w==0.0) continue;
+        float err = abs(source-lumaAt(currentMip,vec2(p)+estimate.xy,0));
+        float weight = 1.0/max(1.0,255.0*err);
+        total += weight*estimate.xy;
+        weights += weight;
+    }
+    if (weights==0.0) return;
+    vec2 flow = total/weights;
+    vec2 rounded = roundEven(flow);
+    if (all(lessThanEqual(abs(rounded),vec2(2)))) return;
+    if (dimensions.z!=0 && all(lessThanEqual(abs(rounded-roundEven(prediction(vec2(p)))),vec2(2)))) return;
+    vec2 q = vec2(p)+flow;
+    if (any(lessThan(q,vec2(1))) || any(greaterThan(q,vec2(dimensions.xy-2)))) return;
+
+    float mad = 0.0, sum = 0.0, squares = 0.0;
+    for (int y=-1; y<=1; ++y) for (int x=-1; x<=1; ++x) {
+        vec2 shift = vec2(x,y);
+        float a = lumaAt(previousMip,vec2(p)+shift,0);
+        mad += abs(a-lumaAt(currentMip,q+shift,0));
+        sum += a;
+        squares += a*a;
+    }
+    if (mad<9.0*PHOTO_LIMIT && squares-sum*sum/9.0>9.0*.005*.005)
+        candidates[i]=vec4(flow,mad/9.0,1.0);
+}
+#elif DIS_STAGE == 2
+void main() {
+    ivec2 p = ivec2(gl_GlobalInvocationID.xy);
+    if (any(greaterThanEqual(p,dimensions.xy))) return;
+    int i = indexOf(p);
+    Texel item = baseline[i];
+    vec4 candidate = candidates[i];
+    if (candidate.w>0.0) {
+        int support = 0;
+        for (int j=0; j<4; ++j) {
+            vec4 other = candidates[indexOf(p+AXES[j])];
+            vec2 delta = candidate.xy-other.xy;
+            support += int(other.w>0.0 && dot(delta,delta)<=2.25);
+        }
+        if (support>=2)
+            item = Texel(candidate.xy,1.0-candidate.z/PHOTO_LIMIT,35u); // DIS candidate + local mode
+    }
+    scene[i] = item;
+}
+#endif
