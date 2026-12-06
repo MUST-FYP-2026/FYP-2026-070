@@ -1,0 +1,23 @@
+#version 310 es
+
+// splice.comp — 拼接 compute shader（M4a 假中间帧，验证双 swap 帧序）
+// 作用：上半屏取前帧、下半屏取后帧，拼成一张中间帧。
+// 肉眼可判：双 swap 正确时，屏幕会交替出现「上下分界」的拼接帧和「正常」原帧。
+// 这是验证帧序控制的假算法，等真光流 warp 就绪后替换本文件即可。
+
+layout(local_size_x = 16, local_size_y = 16, local_size_z = 1) in;
+
+// 输入 0：上一帧（只读）
+layout(rgba8, binding = 0) uniform readonly  highp image2D prevTex;
+// 输入 1：当前帧（只读）
+layout(rgba8, binding = 1) uniform readonly  highp image2D currTex;
+// 输出 2：拼接中间帧（只写）
+layout(rgba8, binding = 2) uniform writeonly highp image2D outTex;
+
+void main() {
+    ivec2 pos = ivec2(gl_GlobalInvocationID.xy);
+    // 半高由图像尺寸自算，无需 uniform 传参（half 是 GLSL 保留字，用 halfH）
+    int halfH = imageSize(currTex).y / 2;
+    vec4 c = (pos.y < halfH) ? imageLoad(prevTex, pos) : imageLoad(currTex, pos);
+    imageStore(outTex, pos, c);
+}

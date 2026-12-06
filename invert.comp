@@ -1,0 +1,18 @@
+#version 310 es
+
+// invert.comp — 反色 compute shader（M3a 假 shader，验证 compute 管线）
+// 作用：output = 1 - input，画面变负片，肉眼可确认 shader 是否真跑通。
+// 这是给队友的「对接合同」模板：binding/格式/access 约定都在这里。
+
+layout(local_size_x = 16, local_size_y = 16, local_size_z = 1) in;
+
+// 输入：只读 rgba8 纹理，binding 0（与 Host 端 glBindImageTexture 的 unit 对应）
+layout(rgba8, binding = 0) uniform readonly  highp image2D inTex;
+// 输出：只写 rgba8 纹理，binding 1
+layout(rgba8, binding = 1) uniform writeonly highp image2D outTex;
+
+void main() {
+    ivec2 pos = ivec2(gl_GlobalInvocationID.xy);
+    vec4 c = imageLoad(inTex, pos);
+    imageStore(outTex, pos, vec4(1.0 - c.rgb, c.a));
+}
