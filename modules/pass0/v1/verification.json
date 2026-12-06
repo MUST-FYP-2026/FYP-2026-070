@@ -1,0 +1,252 @@
+{
+  "status": "passed",
+  "checked_at": "2026-10-26T09:47:40.382579+08:00",
+  "cases": 27,
+  "real": 21,
+  "synthetic": 6,
+  "versions": [
+    "with_ecc",
+    "without_ecc"
+  ],
+  "max_matrix_difference": 0.0,
+  "core_functions_ast_identical": true,
+  "without_ecc_never_calls_ecc": true,
+  "old_protected_files_unchanged": 419,
+  "CLI": [
+    {
+      "variant": "g_with_ecc",
+      "output_shapes_valid": true,
+      "out": "D:\\TEST1\\Pass1中心九点研究\\实验\\20261026_G方案代码交付_v01\\g_with_ecc_cli_check_v01"
+    },
+    {
+      "variant": "g_without_ecc",
+      "output_shapes_valid": true,
+      "out": "D:\\TEST1\\Pass1中心九点研究\\实验\\20261026_G方案代码交付_v01\\g_without_ecc_cli_check_v01"
+    }
+  ],
+  "case_results": [
+    {
+      "id": "large_s0_0001_0002_g1",
+      "max_matrix_error": {
+        "with_ecc": 0.0,
+        "without_ecc": 0.0
+      },
+      "same_valid_mask_and_attempt_count": true
+    },
+    {
+      "id": "large_s5_0002_0004_g2",
+      "max_matrix_error": {
+        "with_ecc": 0.0,
+        "without_ecc": 0.0
+      },
+      "same_valid_mask_and_attempt_count": true
+    },
+    {
+      "id": "shoot_s0_0001_0002_g1",
+      "max_matrix_error": {
+        "with_ecc": 0.0,
+        "without_ecc": 0.0
+      },
+      "same_valid_mask_and_attempt_count": true
+    },
+    {
+      "id": "shoot_s1_0002_0006_g4",
+      "max_matrix_error": {
+        "with_ecc": 0.0,
+        "without_ecc": 0.0
+      },
+      "same_valid_mask_and_attempt_count": true
+    },
+    {
+      "id": "small_s0_0001_0002_g1",
+      "max_matrix_error": {
+        "with_ecc": 0.0,
+        "without_ecc": 0.0
+      },
+      "same_valid_mask_and_attempt_count": true
+    },
+    {
+      "id": "small_s3_0001_0002_g1",
+      "max_matrix_error": {
+        "with_ecc": 0.0,
+        "without_ecc": 0.0
+      },
+      "same_valid_mask_and_attempt_count": true
+    },
+    {
+      "id": "scope_s0_0001_0002_g1",
+      "max_matrix_error": {
+        "with_ecc": 0.0,
+        "without_ecc": 0.0
+      },
+      "same_valid_mask_and_attempt_count": true
+    },
+    {
+      "id": "scope_s0_0005_0009_g4",
+      "max_matrix_error": {
+        "with_ecc": 0.0,
+        "without_ecc": 0.0
+      },
+      "same_valid_mask_and_attempt_count": true
+    },
+    {
+      "id": "appear_s0_0001_0002_g1",
+      "max_matrix_error": {
+        "with_ecc": 0.0,
+        "without_ecc": 0.0
+      },
+      "same_valid_mask_and_attempt_count": true
+    },
+    {
+      "id": "appear_s2_0001_0005_g4",
+      "max_matrix_error": {
+        "with_ecc": 0.0,
+        "without_ecc": 0.0
+      },
+      "same_valid_mask_and_attempt_count": true
+    },
+    {
+      "id": "disappear_s0_0001_0002_g1",
+      "max_matrix_error": {
+        "with_ecc": 0.0,
+        "without_ecc": 0.0
+      },
+      "same_valid_mask_and_attempt_count": true
+    },
+    {
+      "id": "disappear_s0_0002_0004_g2",
+      "max_matrix_error": {
+        "with_ecc": 0.0,
+        "without_ecc": 0.0
+      },
+      "same_valid_mask_and_attempt_count": true
+    },
+    {
+      "id": "encounter_s0_0001_0002_g1",
+      "max_matrix_error": {
+        "with_ecc": 0.0,
+        "without_ecc": 0.0
+      },
+      "same_valid_mask_and_attempt_count": true
+    },
+    {
+      "id": "encounter_s0_0001_0005_g4",
+      "max_matrix_error": {
+        "with_ecc": 0.0,
+        "without_ecc": 0.0
+      },
+      "same_valid_mask_and_attempt_count": true
+    },
+    {
+      "id": "occlusion_s0_0001_0002_g1",
+      "max_matrix_error": {
+        "with_ecc": 0.0,
+        "without_ecc": 0.0
+      },
+      "same_valid_mask_and_attempt_count": true
+    },
+    {
+      "id": "occlusion_s0_0004_0008_g4",
+      "max_matrix_error": {
+        "with_ecc": 0.0,
+        "without_ecc": 0.0
+      },
+      "same_valid_mask_and_attempt_count": true
+    },
+    {
+      "id": "drive_cap200_0200_0201_g1",
+      "max_matrix_error": {
+        "with_ecc": 0.0,
+        "without_ecc": 0.0
+      },
+      "same_valid_mask_and_attempt_count": true
+    },
+    {
+      "id": "drive_cap261_0264_0268_g4",
+      "max_matrix_error": {
+        "with_ecc": 0.0,
+        "without_ecc": 0.0
+      },
+      "same_valid_mask_and_attempt_count": true
+    },
+    {
+      "id": "large_s4_0001_0002_g1",
+      "max_matrix_error": {
+        "with_ecc": 0.0,
+        "without_ecc": 0.0
+      },
+      "same_valid_mask_and_attempt_count": true
+    },
+    {
+      "id": "large_s4_0002_0004_g2",
+      "max_matrix_error": {
+        "with_ecc": 0.0,
+        "without_ecc": 0.0
+      },
+      "same_valid_mask_and_attempt_count": true
+    },
+    {
+      "id": "user_courtyard",
+      "max_matrix_error": {
+        "with_ecc": 0.0,
+        "without_ecc": 0.0
+      },
+      "same_valid_mask_and_attempt_count": true
+    },
+    {
+      "id": "synthetic_subpixel",
+      "max_matrix_error": {
+        "with_ecc": 0.0,
+        "without_ecc": 0.0
+      },
+      "same_valid_mask_and_attempt_count": true
+    },
+    {
+      "id": "synthetic_large",
+      "max_matrix_error": {
+        "with_ecc": 0.0,
+        "without_ecc": 0.0
+      },
+      "same_valid_mask_and_attempt_count": true
+    },
+    {
+      "id": "synthetic_rotation",
+      "max_matrix_error": {
+        "with_ecc": 0.0,
+        "without_ecc": 0.0
+      },
+      "same_valid_mask_and_attempt_count": true
+    },
+    {
+      "id": "synthetic_scale",
+      "max_matrix_error": {
+        "with_ecc": 0.0,
+        "without_ecc": 0.0
+      },
+      "same_valid_mask_and_attempt_count": true
+    },
+    {
+      "id": "synthetic_shear",
+      "max_matrix_error": {
+        "with_ecc": 0.0,
+        "without_ecc": 0.0
+      },
+      "same_valid_mask_and_attempt_count": true
+    },
+    {
+      "id": "synthetic_gain",
+      "max_matrix_error": {
+        "with_ecc": 0.0,
+        "without_ecc": 0.0
+      },
+      "same_valid_mask_and_attempt_count": true
+    }
+  ],
+  "runtime": {
+    "python": "3.14.0 (tags/v3.14.0:ebf955d, Oct  7 2025, 10:15:03) [MSC v.1944 64 bit (AMD64)]",
+    "opencv": "4.13.0",
+    "numpy": "2.2.6",
+    "opencv_headless_distribution": "4.13.0.92"
+  },
+  "scope": "Packaging consistency only; no new accuracy claim or mobile timing."
+}

@@ -1,0 +1,32 @@
+{
+  "source_commit": "2ab135c1e9bfd0dd622cb9754fb4aaf72f34f464",
+  "algorithm": "current bounded ECC-free Pass0 plus safe Pass1 prior handoff",
+  "binary_provenance": {
+    "libg_cpu.so": {
+      "tested_sha256": "64abe54470a97c2885a760476d61f2444b5b43432bd13db3323f4d6b3b873bf8",
+      "stripped_sha256": "9eb9f2e67e1d639c12e219cb5bae85672a6ec21ed04863f94537d02c54198103"
+    },
+    "libc++_shared.so": {
+      "tested_sha256": "4e843755cda12ed65cd2b450be720b122d6657b24b690bf32de74fdc3f529447",
+      "stripped_sha256": "69e517e645a6d38f7536d64108d245f5a8208a4a5cd43375b4906f60a60a86c4"
+    }
+  },
+  "acceptance": "60Hz stable 2ms NOT achieved; no energy measurement",
+  "source_files": {
+    "include\\g_cpu.h": "29f77ff3c9ab9448443ca09e5aea8bd3f20798caf0dd40c702d723a84725047a",
+    "integration\\android_hint.h": "6f219ff4080cf7200912abca23dc60a836194d260e751ad5b8c59c2898f4a881",
+    "integration\\global_motion.hpp": "05fc1ef13871aba7bfe181906531485bc6e0d0bf9ba3ab868d6268861ab33e40",
+    "src\\bounded_motion.h": "24ad776245ecf4f00f30f7304c55a0c28af6164b96bb85d3403995fd9e22bc56",
+    "src\\condition_certificate.h": "ca83ae8cf26e0f4019485bedd1215be71d97861e7b5e703f002f1048b5f3291e",
+    "src\\contrast_gate.h": "002e4de99778ddfe908b71705923b53a87494aa28061d5959f5448268c34a00e",
+    "src\\ecc_affine.h": "908d98196fe3c158249492c7189c4248abbda81f68883c5fabc6010ad46576ab",
+    "src\\g_cpu.cpp": "9ae2ab4759925fe396d197ef26885da4cf62dea1de9dc955f4c9ed26ab42eeb3",
+    "src\\normal6.h": "a7b333545f829a249bf9a51a58b2392cb8f2dd348f2f573dc399fd97dff0a3f0",
+    "src\\orb_descriptor.h": "e1be9b234823e475ae2fbbfa23a113a155f813829650b8b6b95b4bd0771f3188",
+    "src\\pass1_prior.cpp": "fc3092d2e133bc18dc0d96db4d085dae16c338afa9707cea38752b8991890177",
+    "src\\polar_sampling.h": "9d69052f31d63705854501011bed64cf03e30e0c93a20f16f9b5f6960d5b48d9",
+    "src\\sparse_features.h": "c80babdccfbad1afd129f6a944ec35ee7ea6f0fa506372f21b0c6887982cd7e1",
+    "src\\worker_pool.h": "3658dbb072fb31a15e78cd5b01f8a8af2f5e2fc00d72727d5b441f21292b326d",
+    "third_party\\pocketfft_hdronly.h": "6d6dfc4089d39926858cc916f1e6bff7abfdf1452ad83082146bea1603520541"
+  }
+}

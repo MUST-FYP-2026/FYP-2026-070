@@ -1,0 +1,22 @@
+{
+  "v1_with_ecc": {
+    "sha256": "e5c8bc19baa9e259c8b24455a5382dbb1271a8391422bdf27cf0808774e34043",
+    "source": "C:\\Users\\wu278\\Desktop\\pass0_v1_2_3\\v1\\g_with_ecc.py",
+    "package_path": "v1/g_with_ecc.py"
+  },
+  "v1_without_ecc": {
+    "sha256": "255e047429b5edea52006afbe1fa4ab29d23d4bf6e0f453cafd0fe38cf7b46cb",
+    "source": "C:\\Users\\wu278\\Desktop\\pass0_v1_2_3\\v1\\g_without_ecc.py",
+    "package_path": "v1/g_without_ecc.py"
+  },
+  "v2_fourier": {
+    "sha256": "8a1acbb5b4e74e2a21fc5ba8782f49f2143de5759baab7d27ad6dc21290fd9ef",
+    "source": "C:\\Users\\wu278\\Desktop\\pass0_v1_2_3\\v2\\fourier.cpp",
+    "package_path": "v2/fourier.cpp"
+  },
+  "v3_g_cpu": {
+    "sha256": "9ae2ab4759925fe396d197ef26885da4cf62dea1de9dc955f4c9ed26ab42eeb3",
+    "source": "C:\\Users\\wu278\\Desktop\\pass0_v1_2_3\\v3\\g_cpu.cpp",
+    "package_path": "v3/code/src/g_cpu.cpp"
+  }
+}
