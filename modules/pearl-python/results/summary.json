@@ -1,0 +1,716 @@
+{
+  "pubg_s0_01_to_02": {
+    "G": [
+      [
+        1.0,
+        0.0,
+        5.422657617199058
+      ],
+      [
+        0.0,
+        1.0,
+        0.7005310265098617
+      ]
+    ],
+    "G_valid": true,
+    "mip4_wh": [
+      100,
+      45
+    ],
+    "color_counts": {
+      "unknown": 1105,
+      "stationary": 992,
+      "G_background": 2273,
+      "independent_candidate": 130
+    },
+    "inferred_without_flow": {
+      "G_background": 1052,
+      "stationary": 188
+    },
+    "visibility_counts": {
+      "unsupported": 2059,
+      "visible": 1727,
+      "inconsistent_candidate": 714,
+      "out_of_view": 0
+    },
+    "independent_translation_models": [
+      [
+        6.854888439178467,
+        -0.25236034393310547
+      ],
+      [
+        3.9001972675323486,
+        0.014001638628542423
+      ],
+      [
+        -1.6093603372573853,
+        0.6439328193664551
+      ],
+      [
+        1.0372602939605713,
+        -0.08454258739948273
+      ],
+      [
+        6.983581066131592,
+        1.8001548051834106
+      ],
+      [
+        2.9099581241607666,
+        2.6935527324676514
+      ],
+      [
+        -1.669015884399414,
+        -1.8407469987869263
+      ],
+      [
+        -1.4795186519622803,
+        1.6297743320465088
+      ]
+    ],
+    "independent_group_reports": [
+      {
+        "model_id": 2,
+        "translation": [
+          6.854888439178467,
+          -0.25236034393310547
+        ],
+        "forward_support": 130,
+        "largest_spatial_cluster": 71,
+        "median_flow_residual": 0.2911067008972168,
+        "median_patch_error": 0.016092166304588318,
+        "median_distance_from_G": 1.7202579975128174,
+        "data_gain_over_G_static_unknown": 92.58487004041672,
+        "group_assessment": "ambiguous_or_weak_candidate",
+        "modelwise_round_trip_visible": 84,
+        "modelwise_round_trip_conflict": 46
+      },
+      {
+        "model_id": 3,
+        "translation": [
+          3.9001972675323486,
+          0.014001638628542423
+        ],
+        "forward_support": 99,
+        "largest_spatial_cluster": 68,
+        "median_flow_residual": 0.10078011453151703,
+        "median_patch_error": 0.009496493265032768,
+        "median_distance_from_G": 1.6700921058654785,
+        "data_gain_over_G_static_unknown": 59.16860114932061,
+        "group_assessment": "ambiguous_or_weak_candidate",
+        "modelwise_round_trip_visible": 61,
+        "modelwise_round_trip_conflict": 38
+      },
+      {
+        "model_id": 4,
+        "translation": [
+          -1.6093603372573853,
+          0.6439328193664551
+        ],
+        "forward_support": 82,
+        "largest_spatial_cluster": 19,
+        "median_flow_residual": 0.7057647109031677,
+        "median_patch_error": 0.016820045188069344,
+        "median_distance_from_G": 7.032245635986328,
+        "data_gain_over_G_static_unknown": 47.98507440686227,
+        "group_assessment": "coherent_non_G_candidate",
+        "modelwise_round_trip_visible": 29,
+        "modelwise_round_trip_conflict": 53
+      },
+      {
+        "model_id": 5,
+        "translation": [
+          1.0372602939605713,
+          -0.08454258739948273
+        ],
+        "forward_support": 24,
+        "largest_spatial_cluster": 14,
+        "median_flow_residual": 1.0258135795593262,
+        "median_patch_error": 0.016764551401138306,
+        "median_distance_from_G": 4.455114841461182,
+        "data_gain_over_G_static_unknown": 8.334936898946761,
+        "group_assessment": "coherent_non_G_candidate",
+        "modelwise_round_trip_visible": 20,
+        "modelwise_round_trip_conflict": 4
+      },
+      {
+        "model_id": 6,
+        "translation": [
+          6.983581066131592,
+          1.8001548051834106
+        ],
+        "forward_support": 27,
+        "largest_spatial_cluster": 9,
+        "median_flow_residual": 0.20051853358745575,
+        "median_patch_error": 0.015783539041876793,
+        "median_distance_from_G": 1.9093598127365112,
+        "data_gain_over_G_static_unknown": 21.379775178432464,
+        "group_assessment": "ambiguous_or_weak_candidate",
+        "modelwise_round_trip_visible": 16,
+        "modelwise_round_trip_conflict": 11
+      },
+      {
+        "model_id": 7,
+        "translation": [
+          2.9099581241607666,
+          2.6935527324676514
+        ],
+        "forward_support": 24,
+        "largest_spatial_cluster": 8,
+        "median_flow_residual": 0.31940171122550964,
+        "median_patch_error": 0.01311484444886446,
+        "median_distance_from_G": 3.2071471214294434,
+        "data_gain_over_G_static_unknown": 26.4721588075161,
+        "group_assessment": "coherent_non_G_candidate",
+        "modelwise_round_trip_visible": 8,
+        "modelwise_round_trip_conflict": 16
+      },
+      {
+        "model_id": 8,
+        "translation": [
+          -1.669015884399414,
+          -1.8407469987869263
+        ],
+        "forward_support": 12,
+        "largest_spatial_cluster": 5,
+        "median_flow_residual": 0.3673036992549896,
+        "median_patch_error": 0.014296984300017357,
+        "median_distance_from_G": 7.533254623413086,
+        "data_gain_over_G_static_unknown": 11.351800364255904,
+        "group_assessment": "ambiguous_or_weak_candidate",
+        "modelwise_round_trip_visible": 2,
+        "modelwise_round_trip_conflict": 10
+      },
+      {
+        "model_id": 9,
+        "translation": [
+          -1.4795186519622803,
+          1.6297743320465088
+        ],
+        "forward_support": 18,
+        "largest_spatial_cluster": 5,
+        "median_flow_residual": 0.6387236714363098,
+        "median_patch_error": 0.013307224959135056,
+        "median_distance_from_G": 6.964447498321533,
+        "data_gain_over_G_static_unknown": 11.548381859064103,
+        "group_assessment": "ambiguous_or_weak_candidate",
+        "modelwise_round_trip_visible": 1,
+        "modelwise_round_trip_conflict": 17
+      }
+    ],
+    "background_residual_cutoff": 2.063571810722351,
+    "red_rule": "whole PEARL group accepted if >=8 supported points, largest cluster >=8, median flow residual <=1.5, median photo <=.035, median distance from G >= background median + 2*MAD (at least 1.0), data gain over G/static/unknown >=6; ambiguous groups gray, never green",
+    "visibility_rule": "computed after PEARL with each assigned model inverse; never gates independent labels; confidence >=0.15, round-trip <=1 mip4 texel",
+    "model_counts": [
+      2273,
+      992,
+      130,
+      99,
+      82,
+      24,
+      27,
+      24,
+      12,
+      18,
+      819
+    ],
+    "energy_history": [
+      3804.2686548952433,
+      3448.591332393623,
+      3448.0624480218803,
+      3448.0624480218803,
+      3429.509996500722,
+      3427.7331167430793,
+      3419.5825821132576,
+      3418.1510762543594,
+      3416.9384886891758,
+      3416.7288683624183,
+      3416.5709794731056,
+      3386.1846684465295,
+      3385.164421674691,
+      3385.164421674691,
+      3378.7511656255347,
+      3378.4895475179774,
+      3377.738056209765,
+      3373.431056495214,
+      3373.0507130848328,
+      3373.0507130848328,
+      3370.4463744090954,
+      3370.402839146749,
+      3369.8131691540366,
+      3369.8131691540366,
+      3369.8131691540366
+    ],
+    "method": "PEARL: sampled translation proposals, graph-cut alpha-expansion, re-estimation; fixed affine G and zero-flow models"
+  },
+  "pubg_s1_01_to_02": {
+    "G": [
+      [
+        0.9844551682472229,
+        -0.016778115183115005,
+        -7.535879611968994
+      ],
+      [
+        0.016946064308285713,
+        0.9875386357307434,
+        -0.05174104496836662
+      ]
+    ],
+    "G_valid": true,
+    "mip4_wh": [
+      100,
+      45
+    ],
+    "color_counts": {
+      "unknown": 1196,
+      "stationary": 1221,
+      "G_background": 1911,
+      "independent_candidate": 172
+    },
+    "inferred_without_flow": {
+      "G_background": 1087,
+      "stationary": 252
+    },
+    "visibility_counts": {
+      "unsupported": 2135,
+      "visible": 1535,
+      "inconsistent_candidate": 830,
+      "out_of_view": 0
+    },
+    "independent_translation_models": [
+      [
+        -7.175461292266846,
+        1.0588226318359375
+      ],
+      [
+        -1.5306239128112793,
+        0.9620189666748047
+      ],
+      [
+        -9.93466854095459,
+        1.3997565507888794
+      ],
+      [
+        1.7560913562774658,
+        0.2873849868774414
+      ],
+      [
+        -7.289238452911377,
+        -0.18056586384773254
+      ],
+      [
+        -7.877608299255371,
+        2.0931148529052734
+      ],
+      [
+        -1.1969577074050903,
+        -1.2445037364959717
+      ],
+      [
+        -9.949448585510254,
+        -1.0831449031829834
+      ]
+    ],
+    "independent_group_reports": [
+      {
+        "model_id": 2,
+        "translation": [
+          -7.175461292266846,
+          1.0588226318359375
+        ],
+        "forward_support": 79,
+        "largest_spatial_cluster": 69,
+        "median_flow_residual": 0.1850588321685791,
+        "median_patch_error": 0.009654559195041656,
+        "median_distance_from_G": 1.679605484008789,
+        "data_gain_over_G_static_unknown": 64.78065411448479,
+        "group_assessment": "ambiguous_or_weak_candidate",
+        "modelwise_round_trip_visible": 54,
+        "modelwise_round_trip_conflict": 25
+      },
+      {
+        "model_id": 3,
+        "translation": [
+          -1.5306239128112793,
+          0.9620189666748047
+        ],
+        "forward_support": 108,
+        "largest_spatial_cluster": 43,
+        "median_flow_residual": 0.8011996746063232,
+        "median_patch_error": 0.017990127205848694,
+        "median_distance_from_G": 7.0669755935668945,
+        "data_gain_over_G_static_unknown": 67.82457294464112,
+        "group_assessment": "coherent_non_G_candidate",
+        "modelwise_round_trip_visible": 47,
+        "modelwise_round_trip_conflict": 61
+      },
+      {
+        "model_id": 4,
+        "translation": [
+          -9.93466854095459,
+          1.3997565507888794
+        ],
+        "forward_support": 51,
+        "largest_spatial_cluster": 43,
+        "median_flow_residual": 0.6037883758544922,
+        "median_patch_error": 0.013221881352365017,
+        "median_distance_from_G": 2.3368544578552246,
+        "data_gain_over_G_static_unknown": 45.07033794522286,
+        "group_assessment": "ambiguous_or_weak_candidate",
+        "modelwise_round_trip_visible": 39,
+        "modelwise_round_trip_conflict": 12
+      },
+      {
+        "model_id": 5,
+        "translation": [
+          1.7560913562774658,
+          0.2873849868774414
+        ],
+        "forward_support": 45,
+        "largest_spatial_cluster": 13,
+        "median_flow_residual": 0.7532008290290833,
+        "median_patch_error": 0.018940992653369904,
+        "median_distance_from_G": 10.508657455444336,
+        "data_gain_over_G_static_unknown": 20.40981866121292,
+        "group_assessment": "coherent_non_G_candidate",
+        "modelwise_round_trip_visible": 11,
+        "modelwise_round_trip_conflict": 34
+      },
+      {
+        "model_id": 6,
+        "translation": [
+          -7.289238452911377,
+          -0.18056586384773254
+        ],
+        "forward_support": 189,
+        "largest_spatial_cluster": 182,
+        "median_flow_residual": 0.34097346663475037,
+        "median_patch_error": 0.012166465632617474,
+        "median_distance_from_G": 2.2083165645599365,
+        "data_gain_over_G_static_unknown": 148.8191329240799,
+        "group_assessment": "ambiguous_or_weak_candidate",
+        "modelwise_round_trip_visible": 122,
+        "modelwise_round_trip_conflict": 67
+      },
+      {
+        "model_id": 7,
+        "translation": [
+          -7.877608299255371,
+          2.0931148529052734
+        ],
+        "forward_support": 45,
+        "largest_spatial_cluster": 17,
+        "median_flow_residual": 0.8825342655181885,
+        "median_patch_error": 0.015070991590619087,
+        "median_distance_from_G": 2.355989694595337,
+        "data_gain_over_G_static_unknown": 38.43563176393509,
+        "group_assessment": "ambiguous_or_weak_candidate",
+        "modelwise_round_trip_visible": 23,
+        "modelwise_round_trip_conflict": 22
+      },
+      {
+        "model_id": 8,
+        "translation": [
+          -1.1969577074050903,
+          -1.2445037364959717
+        ],
+        "forward_support": 19,
+        "largest_spatial_cluster": 9,
+        "median_flow_residual": 0.8394396901130676,
+        "median_patch_error": 0.01714232563972473,
+        "median_distance_from_G": 7.580544471740723,
+        "data_gain_over_G_static_unknown": 8.54567391872406,
+        "group_assessment": "coherent_non_G_candidate",
+        "modelwise_round_trip_visible": 9,
+        "modelwise_round_trip_conflict": 10
+      },
+      {
+        "model_id": 9,
+        "translation": [
+          -9.949448585510254,
+          -1.0831449031829834
+        ],
+        "forward_support": 36,
+        "largest_spatial_cluster": 12,
+        "median_flow_residual": 0.9530822038650513,
+        "median_patch_error": 0.01716366410255432,
+        "median_distance_from_G": 2.154210090637207,
+        "data_gain_over_G_static_unknown": 27.31105258464813,
+        "group_assessment": "ambiguous_or_weak_candidate",
+        "modelwise_round_trip_visible": 11,
+        "modelwise_round_trip_conflict": 25
+      }
+    ],
+    "background_residual_cutoff": 3.4496641159057617,
+    "red_rule": "whole PEARL group accepted if >=8 supported points, largest cluster >=8, median flow residual <=1.5, median photo <=.035, median distance from G >= background median + 2*MAD (at least 1.0), data gain over G/static/unknown >=6; ambiguous groups gray, never green",
+    "visibility_rule": "computed after PEARL with each assigned model inverse; never gates independent labels; confidence >=0.15, round-trip <=1 mip4 texel",
+    "model_counts": [
+      1911,
+      1221,
+      79,
+      108,
+      51,
+      45,
+      189,
+      45,
+      19,
+      36,
+      796
+    ],
+    "energy_history": [
+      4032.1451717713626,
+      3615.089175392712,
+      3614.8089385828525,
+      3614.8089385828525,
+      3609.6759706637413,
+      3607.730157574132,
+      3605.854577293113,
+      3604.8004693886787,
+      3589.3620836040527,
+      3589.113001396373,
+      3555.8087608634773,
+      3555.276238643707,
+      3555.276238643707,
+      3548.9711140926493,
+      3543.8330318565977,
+      3538.782461915521,
+      3538.782461915521,
+      3538.782461915521
+    ],
+    "method": "PEARL: sampled translation proposals, graph-cut alpha-expansion, re-estimation; fixed affine G and zero-flow models"
+  },
+  "pubg_s2_01_to_02": {
+    "G": [
+      [
+        0.8934038877487183,
+        -0.04755398631095886,
+        26.879701614379883
+      ],
+      [
+        -0.04315852001309395,
+        0.9088815450668335,
+        1.485260009765625
+      ]
+    ],
+    "G_valid": true,
+    "mip4_wh": [
+      100,
+      45
+    ],
+    "color_counts": {
+      "unknown": 1725,
+      "stationary": 948,
+      "G_background": 1613,
+      "independent_candidate": 214
+    },
+    "inferred_without_flow": {
+      "G_background": 900,
+      "stationary": 245
+    },
+    "visibility_counts": {
+      "unsupported": 2755,
+      "visible": 936,
+      "inconsistent_candidate": 809,
+      "out_of_view": 0
+    },
+    "independent_translation_models": [
+      [
+        21.62152099609375,
+        -1.0918331146240234
+      ],
+      [
+        -1.8872343301773071,
+        -0.8293743133544922
+      ],
+      [
+        1.8446451425552368,
+        -0.2912394404411316
+      ],
+      [
+        24.173538208007812,
+        2.0
+      ],
+      [
+        19.297101974487305,
+        -1.0
+      ],
+      [
+        22.018478393554688,
+        -3.167781114578247
+      ],
+      [
+        -0.8337470293045044,
+        1.7639559507369995
+      ],
+      [
+        25.162372589111328,
+        -1.8734369277954102
+      ]
+    ],
+    "independent_group_reports": [
+      {
+        "model_id": 2,
+        "translation": [
+          21.62152099609375,
+          -1.0918331146240234
+        ],
+        "forward_support": 14,
+        "largest_spatial_cluster": 4,
+        "median_flow_residual": 0.6282687783241272,
+        "median_patch_error": 0.01541129034012556,
+        "median_distance_from_G": 2.2391185760498047,
+        "data_gain_over_G_static_unknown": 10.530361515283582,
+        "group_assessment": "ambiguous_or_weak_candidate",
+        "modelwise_round_trip_visible": 3,
+        "modelwise_round_trip_conflict": 11
+      },
+      {
+        "model_id": 3,
+        "translation": [
+          -1.8872343301773071,
+          -0.8293743133544922
+        ],
+        "forward_support": 91,
+        "largest_spatial_cluster": 51,
+        "median_flow_residual": 0.20452193915843964,
+        "median_patch_error": 0.015041312202811241,
+        "median_distance_from_G": 20.50215721130371,
+        "data_gain_over_G_static_unknown": 65.37134891748428,
+        "group_assessment": "coherent_non_G_candidate",
+        "modelwise_round_trip_visible": 30,
+        "modelwise_round_trip_conflict": 61
+      },
+      {
+        "model_id": 4,
+        "translation": [
+          1.8446451425552368,
+          -0.2912394404411316
+        ],
+        "forward_support": 52,
+        "largest_spatial_cluster": 9,
+        "median_flow_residual": 0.7255870699882507,
+        "median_patch_error": 0.01957886666059494,
+        "median_distance_from_G": 19.879745483398438,
+        "data_gain_over_G_static_unknown": 24.287316954135893,
+        "group_assessment": "coherent_non_G_candidate",
+        "modelwise_round_trip_visible": 22,
+        "modelwise_round_trip_conflict": 30
+      },
+      {
+        "model_id": 5,
+        "translation": [
+          24.173538208007812,
+          2.0
+        ],
+        "forward_support": 20,
+        "largest_spatial_cluster": 11,
+        "median_flow_residual": 0.1735382080078125,
+        "median_patch_error": 0.0032974216155707836,
+        "median_distance_from_G": 1.8040771484375,
+        "data_gain_over_G_static_unknown": 20.926070055365564,
+        "group_assessment": "ambiguous_or_weak_candidate",
+        "modelwise_round_trip_visible": 6,
+        "modelwise_round_trip_conflict": 14
+      },
+      {
+        "model_id": 6,
+        "translation": [
+          19.297101974487305,
+          -1.0
+        ],
+        "forward_support": 36,
+        "largest_spatial_cluster": 27,
+        "median_flow_residual": 0.2971019744873047,
+        "median_patch_error": 0.006205250043421984,
+        "median_distance_from_G": 2.208348274230957,
+        "data_gain_over_G_static_unknown": 30.30299268960953,
+        "group_assessment": "ambiguous_or_weak_candidate",
+        "modelwise_round_trip_visible": 22,
+        "modelwise_round_trip_conflict": 14
+      },
+      {
+        "model_id": 7,
+        "translation": [
+          22.018478393554688,
+          -3.167781114578247
+        ],
+        "forward_support": 44,
+        "largest_spatial_cluster": 33,
+        "median_flow_residual": 0.1687956005334854,
+        "median_patch_error": 0.01994955912232399,
+        "median_distance_from_G": 2.107290267944336,
+        "data_gain_over_G_static_unknown": 40.670923978090286,
+        "group_assessment": "ambiguous_or_weak_candidate",
+        "modelwise_round_trip_visible": 22,
+        "modelwise_round_trip_conflict": 22
+      },
+      {
+        "model_id": 8,
+        "translation": [
+          -0.8337470293045044,
+          1.7639559507369995
+        ],
+        "forward_support": 71,
+        "largest_spatial_cluster": 44,
+        "median_flow_residual": 1.189900279045105,
+        "median_patch_error": 0.02276199869811535,
+        "median_distance_from_G": 19.24651527404785,
+        "data_gain_over_G_static_unknown": 44.3143725693226,
+        "group_assessment": "coherent_non_G_candidate",
+        "modelwise_round_trip_visible": 25,
+        "modelwise_round_trip_conflict": 46
+      },
+      {
+        "model_id": 9,
+        "translation": [
+          25.162372589111328,
+          -1.8734369277954102
+        ],
+        "forward_support": 1,
+        "largest_spatial_cluster": 1,
+        "median_flow_residual": 1.4539607763290405,
+        "median_patch_error": 0.04813068360090256,
+        "median_distance_from_G": 3.071432113647461,
+        "data_gain_over_G_static_unknown": 0.263312292098999,
+        "group_assessment": "ambiguous_or_weak_candidate",
+        "modelwise_round_trip_visible": 0,
+        "modelwise_round_trip_conflict": 1
+      }
+    ],
+    "background_residual_cutoff": 3.363436460494995,
+    "red_rule": "whole PEARL group accepted if >=8 supported points, largest cluster >=8, median flow residual <=1.5, median photo <=.035, median distance from G >= background median + 2*MAD (at least 1.0), data gain over G/static/unknown >=6; ambiguous groups gray, never green",
+    "visibility_rule": "computed after PEARL with each assigned model inverse; never gates independent labels; confidence >=0.15, round-trip <=1 mip4 texel",
+    "model_counts": [
+      1613,
+      948,
+      14,
+      91,
+      52,
+      20,
+      36,
+      44,
+      71,
+      1,
+      1610
+    ],
+    "energy_history": [
+      4755.449182773075,
+      4386.173616502396,
+      4386.138018577449,
+      4386.138018577449,
+      4385.720057099215,
+      4376.566446765415,
+      4373.563702150337,
+      4368.5140715084,
+      4362.4417071185035,
+      4348.332381950744,
+      4348.074331855868,
+      4348.074331855868,
+      4342.407936847304,
+      4342.1988422335135,
+      4341.1615615366545,
+      4341.1615615366545,
+      4341.1615615366545
+    ],
+    "method": "PEARL: sampled translation proposals, graph-cut alpha-expansion, re-estimation; fixed affine G and zero-flow models"
+  }
+}
